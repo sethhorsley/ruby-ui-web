@@ -25,7 +25,7 @@ class Views::Docs::Sidebar::NestedExample < Views::Base
 
   CODE = <<~RUBY
     SidebarWrapper do
-      Sidebar(collapsible: :icon, variant: :inset) do
+      Sidebar(collapsible: :icon) do
         div(class: "flex h-full", data: {controller: "nested-sidebar", nested_sidebar_active_value: "home"}) do
           # Icon rail
           div(class: "flex flex-col items-center w-12 shrink-0 border-r border-sidebar-border py-4") do

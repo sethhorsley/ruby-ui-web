@@ -5,7 +5,8 @@ class Views::Docs::Sidebar < Views::Base
     component = "Sidebar"
 
     div(class: "max-w-2xl mx-auto w-full py-10 space-y-10") do
-      render Docs::Header.new(title: "Sidebar", description: "A composable, themeable and customizable sidebar component.")
+      render Docs::Header.new(title: "Sidebar",
+        description: "A composable, themeable and customizable sidebar component.")
 
       Heading(level: 2) { "Usage" }
 
@@ -45,9 +46,22 @@ class Views::Docs::Sidebar < Views::Base
         content_attributes: {sidebar_state: "open"}
       )
 
-      render Docs::VisualCodeExample.new(title: "Nested sidebar", src: "/docs/sidebar/nested", context: self) do
-        Views::Docs::Sidebar::NestedExample::CODE
-      end
+
+      render Docs::VisualCodeExample.new(
+        title: "Nested sidebar",
+        context: self,
+        type: :block,
+        content: Views::Docs::Sidebar::NestedExample,
+        content_attributes: {sidebar_state: "open"}
+      )
+
+      render Docs::VisualCodeExample.new(
+        title: "Nested inset sidebar",
+        context: self,
+        type: :block,
+        content: Views::Docs::Sidebar::NestedInsetExample,
+        content_attributes: {sidebar_state: "open"}
+      )
 
       render Docs::VisualCodeExample.new(title: "Dialog variant", context: self) do
         <<~RUBY
